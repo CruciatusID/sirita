@@ -34,6 +34,8 @@ class MediaForm
                         fn (TemporaryUploadedFile $file): string => StoredFileName::uniqueFromUpload($file, 'media'),
                     )
                     ->maxSize(300)
+                    ->downloadable()
+                    ->openable()
                     ->required(),
                 Placeholder::make('mime_type_preview')
                     ->label('MIME Type')
